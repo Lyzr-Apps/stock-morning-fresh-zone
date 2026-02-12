@@ -1,0 +1,75 @@
+{
+  "workflow_id": "stock_analysis_morning_digest",
+  "created_at": "2026-02-12T21:58:39Z",
+  "agents": [
+    {
+      "agent_id": "698e4d09e9f9eb23aa323b3e",
+      "name": "Stock Analysis Agent",
+      "type": "text",
+      "provider": "perplexity",
+      "model": "sonar-reasoning-pro",
+      "capabilities": {
+        "web_search": true,
+        "real_time_data": true,
+        "email_integration": true,
+        "scheduled_execution": true
+      },
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"]
+        }
+      ],
+      "response_schema_file": "response_schemas/stock_analysis_agent_response.json"
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "698e4d0febe6fd87d1dcc275",
+      "agent_id": "698e4d09e9f9eb23aa323b3e",
+      "agent_name": "Stock Analysis Agent",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "description": "Daily at 7:00 AM EST",
+      "message": "Analyze my portfolio stocks and send the morning digest",
+      "is_active": true,
+      "next_run_time": "2026-02-13T07:00:00-05:00",
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  ],
+  "knowledge_bases": [],
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Scheduled Trigger (Daily 7:00 AM)",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "stock_analysis_agent",
+        "type": "Agent",
+        "label": "Stock Analysis Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Email Digest Sent",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "stock_analysis_agent"
+      },
+      {
+        "source": "stock_analysis_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

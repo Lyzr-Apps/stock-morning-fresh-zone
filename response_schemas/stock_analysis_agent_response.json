@@ -1,0 +1,56 @@
+{
+  "agent_name": "Stock Analysis Agent",
+  "agent_id": "698e4d09e9f9eb23aa323b3e",
+  "description": "Fetches real-time market data for configured portfolio stocks, performs technical and fundamental analysis, generates comprehensive morning digest with price movements, news, and recommendations, then sends via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "portfolio_summary": {
+      "total_change": "number",
+      "top_gainer": "string",
+      "top_loser": "string",
+      "market_sentiment": "string"
+    },
+    "stock_analyses": [
+      {
+        "ticker": "string",
+        "current_price": "number",
+        "change_percent": "number",
+        "volume": "string",
+        "analysis": "string",
+        "news": "string"
+      }
+    ],
+    "recommendations": [
+      "string"
+    ],
+    "digest_html": "string",
+    "email_sent": "boolean",
+    "sent_to": "string"
+  },
+  "example_response": {
+    "portfolio_summary": {
+      "total_change": 0,
+      "top_gainer": "Ticker symbol of top performing stock",
+      "top_loser": "Ticker symbol of worst performing stock",
+      "market_sentiment": "Overall market trend affecting portfolio"
+    },
+    "stock_analyses": [
+      {
+        "ticker": "sample string",
+        "current_price": 0,
+        "change_percent": 0,
+        "volume": "sample string",
+        "analysis": "2-3 sentence technical and fundamental analysis",
+        "news": "Brief summary of relevant recent news"
+      }
+    ],
+    "recommendations": [
+      "sample string"
+    ],
+    "digest_html": "Complete HTML formatted email body",
+    "email_sent": false,
+    "sent_to": "Recipient email address"
+  }
+}
